@@ -272,7 +272,7 @@ function renderTestsPage() {
 
 function openTestType(type) {
   currentTestType = type;
-  startTest(type, 5);
+  startTest(type);
   renderTestPage();
 }
 

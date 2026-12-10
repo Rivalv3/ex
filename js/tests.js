@@ -24,11 +24,13 @@ let testState = {
   moduleName: null
 };
 
-function startTest(type, count = 5) {
+function startTest(type, count) {
   const bank = testBank[type];
   if (!bank) return;
 
-  const selected = shuffle(bank).slice(0, Math.min(count, bank.length));
+  // Берём ВСЕ вопросы банка (перемешанные), либо count, если передан
+  const selected = count ? shuffle(bank).slice(0, Math.min(count, bank.length)) : shuffle(bank);
+
   testState = {
     type,
     questions: selected,
@@ -37,7 +39,7 @@ function startTest(type, count = 5) {
     checked: false,
     startTime: Date.now(),
     timerInterval: null,
-    timeLimit: type === 'single' ? 300 : type === 'multiple' ? 360 : type === 'matching' ? 420 : 240,
+    timeLimit: selected.length * 30,
     isModuleTest: false,
     moduleName: null
   };
@@ -59,7 +61,7 @@ function startModuleTestWithQuestions(questionsByType, moduleName) {
     checked: false,
     startTime: Date.now(),
     timerInterval: null,
-    timeLimit: 300,
+    timeLimit: selected.length * 30,
     isModuleTest: true,
     moduleName
   };
