@@ -48,17 +48,7 @@ function allModulesDone() {
 }
 
 function updateNavLock() {
-  const examBtn = document.querySelector('#mainNav button[data-page="exam"]');
-  if (!examBtn) return;
-  if (allModulesDone()) {
-    examBtn.disabled = false;
-    examBtn.classList.remove('locked');
-    examBtn.title = '';
-  } else {
-    examBtn.disabled = true;
-    examBtn.classList.add('locked');
-    examBtn.title = 'Пройдите все модули, чтобы открыть экзамен';
-  }
+
 }
 
 function updateGlobalProgress() {
@@ -76,10 +66,10 @@ function updateGlobalProgress() {
 // ============================================================
 function showPage(page) {
   // Блокировка экзамена
-  if (page === 'exam' && !allModulesDone()) {
-    alert('Пройдите все модули, чтобы открыть экзамен');
-    return;
-  }
+  // if (page === 'exam' && !allModulesDone()) {
+  //   alert('Пройдите все модули, чтобы открыть экзамен');
+  //   return;
+  // }
   currentPage = page;
   document.querySelectorAll('#mainNav button').forEach(b => {
     b.classList.toggle('active', b.dataset.page === page);
@@ -379,10 +369,10 @@ function backToMaterials() {
 // ЭКЗАМЕН (билеты)
 // ============================================================
 function renderExamPage() {
-  if (!allModulesDone()) {
-    app.innerHTML = `<div class="glass content-card"><h2>Экзамен заблокирован</h2><p>Пройдите все модули.</p></div>`;
-    return;
-  }
+  // if (!allModulesDone()) {
+  //   app.innerHTML = `<div class="glass content-card"><h2>Экзамен заблокирован</h2><p>Пройдите все модули.</p></div>`;
+  //   return;
+  // }
 
   if (examActive && examTicket) {
     renderExamTicket();
